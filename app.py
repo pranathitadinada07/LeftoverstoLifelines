@@ -35,7 +35,6 @@ from werkzeug.utils import secure_filename
 # ============================================================
 # APP CONFIGURATION
 # ============================================================
-
 app = Flask(__name__)
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
@@ -51,34 +50,43 @@ UPLOAD_FOLDER = os.path.join(
     "uploads"
 )
 
-os.makedirs(
-    INSTANCE_DIR,
-    exist_ok=True
-)
-
-os.makedirs(
-    UPLOAD_FOLDER,
-    exist_ok=True
-)
+os.makedirs(INSTANCE_DIR, exist_ok=True)
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 app.config["SECRET_KEY"] = (
     "leftovers-to-lifelines-secret-key-2026"
 )
 
-app.config["SQLALCHEMY_DATABASE_URI"] = (
-    "sqlite:///"
-    + os.path.join(
-        INSTANCE_DIR,
-        "leftovers.db"
+# DATABASE CONFIGURATION
+# SQLite locally | Neon PostgreSQL on Vercel
+
+DATABASE_URL = os.environ.get("DATABASE_URL")
+
+if DATABASE_URL:
+
+    DATABASE_URL = DATABASE_URL.replace(
+        "postgres://",
+        "postgresql://",
+        1
     )
-)
+
+    app.config["SQLALCHEMY_DATABASE_URI"] = DATABASE_URL
+
+else:
+
+    app.config["SQLALCHEMY_DATABASE_URI"] = (
+        "sqlite:///"
+        + os.path.join(
+            INSTANCE_DIR,
+            "leftovers.db"
+        )
+    )
 
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
-
 
 ALLOWED_EXTENSIONS = {
     "png",
