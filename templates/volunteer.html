@@ -1,0 +1,772 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Volunteer | Leftovers to Lifelines
+{% endblock %}
+
+{% block content %}
+
+<!-- ============================================================
+     VOLUNTEER PAGE HERO
+============================================================ -->
+
+<section class="page-hero">
+
+    <div class="page-hero-container">
+
+        <span class="section-label">
+            JOIN THE MOVEMENT
+        </span>
+
+        <h1>
+            Become a Volunteer
+        </h1>
+
+        <p>
+            Help connect surplus food with people who need it.
+            Your time and effort can turn a donation into a meal.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- ============================================================
+     VOLUNTEER INTRODUCTION
+============================================================ -->
+
+<section class="volunteer-intro-section">
+
+    <div class="section-container">
+
+        <div class="section-heading centered">
+
+            <span class="section-label">
+                MAKE A DIFFERENCE
+            </span>
+
+            <h2>
+                Your time can help feed someone
+            </h2>
+
+            <p>
+                Volunteers help coordinate food collection,
+                delivery and community support. Register below
+                to become part of the Leftovers to Lifelines
+                volunteer network.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ============================================================
+     VOLUNTEER FORM
+============================================================ -->
+
+<section class="volunteer-form-section">
+
+    <div class="section-container">
+
+        <div class="form-card">
+
+            <div class="form-card-header">
+
+                <span class="section-label">
+                    VOLUNTEER REGISTRATION
+                </span>
+
+                <h2>
+                    {% if volunteer %}
+                        Update Your Volunteer Details
+                    {% else %}
+                        Register as a Volunteer
+                    {% endif %}
+                </h2>
+
+                <p>
+                    Provide your details so the community can
+                    coordinate with you when help is needed.
+                </p>
+
+            </div>
+
+
+            <form
+                method="POST"
+                action="{{ url_for('volunteer') }}"
+                class="main-form"
+            >
+
+
+                <!-- NAME -->
+
+                <div class="form-group">
+
+                    <label for="name">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        value="{% if volunteer %}{{ volunteer.name }}{% else %}{{ current_user.name }}{% endif %}"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{% if volunteer %}{{ volunteer.email }}{% else %}{{ current_user.email }}{% endif %}"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PHONE -->
+
+                <div class="form-group">
+
+                    <label for="phone">
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        value="{% if volunteer %}{{ volunteer.phone }}{% else %}{{ current_user.phone }}{% endif %}"
+                        placeholder="Enter 10-digit phone number"
+                        maxlength="10"
+                        minlength="10"
+                        pattern="[0-9]{10}"
+                        inputmode="numeric"
+                        required
+                    >
+
+                    <small>
+                        Enter exactly 10 digits.
+                    </small>
+
+                </div>
+
+
+                <!-- LOCATION -->
+
+                <div class="form-group">
+
+                    <label for="location">
+                        Your Location
+                    </label>
+
+                    <input
+                        type="text"
+                        id="location"
+                        name="location"
+                        value="{% if volunteer %}{{ volunteer.location }}{% endif %}"
+                        placeholder="Enter your area or location"
+                    >
+
+                </div>
+
+
+                <!-- AVAILABILITY -->
+
+                <div class="form-group">
+
+                    <label for="availability">
+                        Availability
+                    </label>
+
+                    <select
+                        id="availability"
+                        name="availability"
+                    >
+
+                        <option value="">
+                            Select your availability
+                        </option>
+
+                        <option
+                            value="Morning"
+                            {% if volunteer and volunteer.availability == "Morning" %}
+                                selected
+                            {% endif %}
+                        >
+                            Morning
+                        </option>
+
+                        <option
+                            value="Afternoon"
+                            {% if volunteer and volunteer.availability == "Afternoon" %}
+                                selected
+                            {% endif %}
+                        >
+                            Afternoon
+                        </option>
+
+                        <option
+                            value="Evening"
+                            {% if volunteer and volunteer.availability == "Evening" %}
+                                selected
+                            {% endif %}
+                        >
+                            Evening
+                        </option>
+
+                        <option
+                            value="Flexible"
+                            {% if volunteer and volunteer.availability == "Flexible" %}
+                                selected
+                            {% endif %}
+                        >
+                            Flexible
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- SKILLS -->
+
+                <div class="form-group">
+
+                    <label for="skills">
+                        Skills / Support You Can Provide
+                    </label>
+
+                    <input
+                        type="text"
+                        id="skills"
+                        name="skills"
+                        value="{% if volunteer %}{{ volunteer.skills }}{% endif %}"
+                        placeholder="Example: Food pickup, delivery, coordination"
+                    >
+
+                </div>
+
+
+                <!-- MESSAGE -->
+
+                <div class="form-group">
+
+                    <label for="message">
+                        Additional Message
+                    </label>
+
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="5"
+                        placeholder="Tell us how you would like to help..."
+                    >{% if volunteer %}{{ volunteer.message }}{% endif %}</textarea>
+
+                </div>
+
+
+                <!-- SUBMIT -->
+
+                <button
+                    type="submit"
+                    class="primary-btn form-submit-btn"
+                >
+
+                    {% if volunteer %}
+                        Update Volunteer Profile
+                    {% else %}
+                        Become a Volunteer
+                    {% endif %}
+
+                </button>
+
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ============================================================
+     CURRENT FOOD DONATIONS
+============================================================ -->
+
+<section class="volunteer-donations-section">
+
+    <div class="section-container">
+
+        <div class="section-heading">
+
+            <span class="section-label">
+                CURRENT DONATIONS
+            </span>
+
+            <h2>
+                Food Available for Collection
+            </h2>
+
+            <p>
+                These are the currently available food donations
+                listed by members of the community. Volunteers
+                can help collect and deliver them.
+            </p>
+
+        </div>
+
+
+        {% if donations %}
+
+            <div class="donation-list">
+
+
+                {% for donation in donations %}
+
+                    <article class="donation-card">
+
+
+                        <!-- DONATION HEADER -->
+
+                        <div class="donation-card-header">
+
+                            <div>
+
+                                <span class="status-badge status-available">
+                                    Available
+                                </span>
+
+                                <h3>
+                                    {{ donation.food_name }}
+                                </h3>
+
+                            </div>
+
+                            <span class="donation-date">
+
+                                {{ donation.created_at.strftime("%d %b %Y") }}
+
+                            </span>
+
+                        </div>
+
+
+                        <!-- DONATION DETAILS -->
+
+                        <div class="donation-details">
+
+
+                            <div class="donation-detail">
+
+                                <span class="detail-icon">
+                                    🍱
+                                </span>
+
+                                <div>
+
+                                    <strong>
+                                        Food Type
+                                    </strong>
+
+                                    <span>
+                                        {{ donation.food_type }}
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="donation-detail">
+
+                                <span class="detail-icon">
+                                    📦
+                                </span>
+
+                                <div>
+
+                                    <strong>
+                                        Quantity
+                                    </strong>
+
+                                    <span>
+                                        {{ donation.quantity }}
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="donation-detail">
+
+                                <span class="detail-icon">
+                                    📍
+                                </span>
+
+                                <div>
+
+                                    <strong>
+                                        Pickup Location
+                                    </strong>
+
+                                    <span>
+                                        {{ donation.location }}
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            {% if donation.expiry_time %}
+
+                                <div class="donation-detail">
+
+                                    <span class="detail-icon">
+                                        ⏰ghfhjfhg
+                                    </span>
+
+                                    <div>
+
+                                        <strong>
+                                            Best Before / Expiry
+                                        </strong>
+
+                                        <span>
+                                            {{ donation.expiry_time }}
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            {% endif %}
+
+
+                            <div class="donation-detail">
+
+                                <span class="detail-icon">
+                                    📞
+                                </span>
+
+                                <div>
+
+                                    <strong>
+                                        Donor Contact
+                                    </strong>
+
+                                    <span>
+                                        {{ donation.contact_number }}
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="donation-detail">
+
+                                <span class="detail-icon">
+                                    👤
+                                </span>
+
+                                <div>
+
+                                    <strong>
+                                        Donor
+                                    </strong>
+
+                                    <span>
+                                        {{ donation.donor.name }}
+                                    </span>
+
+                                </div>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <!-- DESCRIPTION -->
+
+                        {% if donation.description %}
+
+                            <div class="donation-description">
+
+                                <strong>
+                                    Description
+                                </strong>
+
+                                <p>
+                                    {{ donation.description }}
+                                </p>
+
+                            </div>
+
+                        {% endif %}
+
+
+                        <!-- GPS LOCATION -->
+
+                        {% if donation.latitude and donation.longitude %}
+
+                            <div class="donation-location-actions">
+
+                                <a
+                                    href="https://www.google.com/maps?q={{ donation.latitude }},{{ donation.longitude }}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="outline-btn"
+                                >
+
+                                    📍 Open Location in Maps
+
+                                </a>
+
+                            </div>
+
+                        {% endif %}
+
+
+                        <!-- CLAIM BUTTON -->
+
+                        {% if donation.user_id != current_user.id %}
+
+                            <div class="donation-card-action">
+
+                                <form
+                                    method="POST"
+                                    action="{{ url_for('claim_donation', donation_id=donation.id) }}"
+                                >
+
+                                    <button
+                                        type="submit"
+                                        class="primary-btn"
+                                    >
+
+                                        🚚 Mark Donation as Claimed
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        {% else %}
+
+                            <div class="donation-own-note">
+
+                                <span>
+                                    ℹ️
+                                </span>
+
+                                This is your own donation.
+
+                            </div>
+
+                        {% endif %}
+
+
+                    </article>
+
+                {% endfor %}
+
+
+            </div>
+
+
+        {% else %}
+
+            <!-- EMPTY STATE -->
+
+            <div class="empty-state">
+
+                <div class="empty-state-icon">
+                    🍽️
+                </div>
+
+                <h3>
+                    No donations are currently available
+                </h3>
+
+                <p>
+                    New food donations will appear here when
+                    community members add them.
+                </p>
+
+                <a
+                    href="{{ url_for('donate') }}"
+                    class="outline-btn"
+                >
+
+                    Add a Food Donation
+
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<!-- ============================================================
+     VOLUNTEER RESPONSIBILITIES
+============================================================ -->
+
+<section class="volunteer-responsibility-section">
+
+    <div class="section-container">
+
+        <div class="section-heading centered">
+
+            <span class="section-label">
+                VOLUNTEER RESPONSIBILITIES
+            </span>
+
+            <h2>
+                How volunteers can help
+            </h2>
+
+        </div>
+
+
+        <div class="volunteer-responsibility-grid">
+
+
+            <div class="responsibility-card">
+
+                <div class="responsibility-icon">
+                    📦
+                </div>
+
+                <h3>
+                    Food Collection
+                </h3>
+
+                <p>
+                    Help collect available food donations
+                    from donors.
+                </p>
+
+            </div>
+
+
+            <div class="responsibility-card">
+
+                <div class="responsibility-icon">
+                    🚚
+                </div>
+
+                <h3>
+                    Delivery Support
+                </h3>
+
+                <p>
+                    Help transport food to people or organizations
+                    who need it.
+                </p>
+
+            </div>
+
+
+            <div class="responsibility-card">
+
+                <div class="responsibility-icon">
+                    🤝
+                </div>
+
+                <h3>
+                    Community Support
+                </h3>
+
+                <p>
+                    Help coordinate with donors and food seekers
+                    when needed.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ============================================================
+     FINAL CTA
+============================================================ -->
+
+<section class="final-cta-section">
+
+    <div class="section-container">
+
+        <div class="final-cta">
+
+            <div class="final-cta-icon">
+                💚
+            </div>
+
+            <h2>
+                Every helping hand matters.
+            </h2>
+
+            <p>
+                Your time can help turn surplus food into
+                meaningful support for someone in need.
+            </p>
+
+            <div class="final-cta-buttons">
+
+                <a
+                    href="{{ url_for('donate') }}"
+                    class="primary-btn"
+                >
+                    Donate Food
+                </a>
+
+                <a
+                    href="{{ url_for('request_food') }}"
+                    class="secondary-btn"
+                >
+                    Request Food
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+

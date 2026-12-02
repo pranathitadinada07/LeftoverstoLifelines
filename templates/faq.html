@@ -1,0 +1,304 @@
+{% extends "base.html" %}
+
+{% block title %}FAQ | Leftovers to Lifelines{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="page-hero-content">
+
+        <span class="section-tag">FAQ</span>
+
+        <h1>
+            Questions?
+            <span>We've got answers.</span>
+        </h1>
+
+        <p>
+            Find answers to some common questions about
+            Leftovers to Lifelines.
+        </p>
+
+    </div>
+</section>
+
+
+<section class="faq-section">
+
+    <div class="section-heading">
+
+        <span class="section-tag">
+            FREQUENTLY ASKED QUESTIONS
+        </span>
+
+        <h2>
+            How can we
+            <span>help?</span>
+        </h2>
+
+        <p>
+            If you still have questions, feel free to contact us.
+        </p>
+
+    </div>
+
+
+    <div class="faq-container">
+
+
+        <details class="faq-item">
+
+            <summary>
+                What is Leftovers to Lifelines?
+                <span class="faq-plus">+</span>
+            </summary>
+
+            <div class="faq-answer">
+
+                <p>
+                    Leftovers to Lifelines is a community-focused
+                    platform designed to help reduce food waste by
+                    connecting people and organizations with surplus
+                    food to people or communities who need food support.
+                </p>
+
+            </div>
+
+        </details>
+
+
+        <details class="faq-item">
+
+            <summary>
+                Who can donate food?
+                <span class="faq-plus">+</span>
+            </summary>
+
+            <div class="faq-answer">
+
+                <p>
+                    Individuals, families, restaurants, hotels,
+                    hostels, institutions, and other organizations
+                    with safe surplus food can use the platform
+                    to share a donation.
+                </p>
+
+            </div>
+
+        </details>
+
+
+        <details class="faq-item">
+
+            <summary>
+                What type of food can be donated?
+                <span class="faq-plus">+</span>
+            </summary>
+
+            <div class="faq-answer">
+
+                <p>
+                    Donated food should be safe, suitable for
+                    consumption, and handled responsibly. Donors
+                    should provide accurate information about the
+                    food they are offering.
+                </p>
+
+            </div>
+
+        </details>
+
+
+        <details class="faq-item">
+
+            <summary>
+                Who can request food?
+                <span class="faq-plus">+</span>
+            </summary>
+
+            <div class="faq-answer">
+
+                <p>
+                    Individuals or organizations seeking food
+                    support can submit a food request through
+                    the platform after creating an account.
+                </p>
+
+            </div>
+
+        </details>
+
+
+        <details class="faq-item">
+
+            <summary>
+                What information is needed for a food request?
+                <span class="faq-plus">+</span>
+            </summary>
+
+            <div class="faq-answer">
+
+                <p>
+                    A requester can provide their contact number,
+                    delivery location, number of people to feed,
+                    urgency, food requirement, and an optional
+                    description.
+                </p>
+
+            </div>
+
+        </details>
+
+
+        <details class="faq-item">
+
+            <summary>
+                Can I use my location for food requests?
+                <span class="faq-plus">+</span>
+            </summary>
+
+            <div class="faq-answer">
+
+                <p>
+                    Yes. The platform is designed to support both
+                    manual location entry and GPS-based location
+                    information where the browser permits location
+                    access.
+                </p>
+
+            </div>
+
+        </details>
+
+
+        <details class="faq-item">
+
+            <summary>
+                How can I become a volunteer?
+                <span class="faq-plus">+</span>
+            </summary>
+
+            <div class="faq-answer">
+
+                <p>
+                    Create an account and use the Volunteer section
+                    to provide your contact details, location,
+                    availability, skills, and any additional message
+                    you would like to share.
+                </p>
+
+            </div>
+
+        </details>
+
+
+        <details class="faq-item">
+
+            <summary>
+                Is registration required?
+                <span class="faq-plus">+</span>
+            </summary>
+
+            <div class="faq-answer">
+
+                <p>
+                    Yes. An account helps the platform securely
+                    associate donations, food requests, volunteer
+                    information, and other activities with the
+                    appropriate user.
+                </p>
+
+            </div>
+
+        </details>
+
+
+        <details class="faq-item">
+
+            <summary>
+                What is the purpose of SDG 12?
+                <span class="faq-plus">+</span>
+            </summary>
+
+            <div class="faq-answer">
+
+                <p>
+                    Sustainable Development Goal 12 focuses on
+                    responsible consumption and production.
+                    Leftovers to Lifelines connects with this goal
+                    by encouraging responsible use of food and
+                    reducing avoidable food waste.
+                </p>
+
+            </div>
+
+        </details>
+
+
+        <details class="faq-item">
+
+            <summary>
+                What happens after I submit a donation?
+                <span class="faq-plus">+</span>
+            </summary>
+
+            <div class="faq-answer">
+
+                <p>
+                    The donation is stored in the platform's
+                    database with an Available status. It can then
+                    be displayed as an available donation for
+                    people looking for food support.
+                </p>
+
+            </div>
+
+        </details>
+
+
+    </div>
+
+</section>
+
+
+<section class="about-cta">
+
+    <div class="about-cta-content">
+
+        <span class="section-tag">
+            STILL HAVE QUESTIONS?
+        </span>
+
+        <h2>
+            We're here to
+            <span>help.</span>
+        </h2>
+
+        <p>
+            Reach out to us if you have any questions,
+            suggestions, or ideas for the project.
+        </p>
+
+        <div class="cta-buttons">
+
+            <a
+                href="{{ url_for('contact') }}"
+                class="btn btn-primary"
+            >
+                Contact Us
+            </a>
+
+            <a
+                href="{{ url_for('register') }}"
+                class="btn btn-secondary"
+            >
+                Join Us
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

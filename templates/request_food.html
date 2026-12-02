@@ -1,0 +1,664 @@
+{% extends "base.html" %}
+
+{% block title %}Request Food | Leftovers to Lifelines{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="page-hero-content">
+
+```
+    <span class="section-tag">REQUEST FOOD</span>
+
+    <h1>
+        Food should reach
+        <span>those who need it.</span>
+    </h1>
+
+    <p>
+        Submit a food request and connect with available
+        surplus food in your community.
+    </p>
+
+</div>
+```
+
+</section>
+
+<section class="donation-section">
+
+```
+<div class="donation-container">
+
+    <div class="donation-info">
+
+        <span class="section-tag">
+            NEED FOOD?
+        </span>
+
+        <h2>
+            Let us help connect you
+            <span>with food.</span>
+        </h2>
+
+        <p>
+            Individuals, families, organizations, shelters,
+            hostels and community groups can submit a request
+            for food through this platform.
+        </p>
+
+        <div class="donation-points">
+
+            <div class="donation-point">
+
+                <div class="donation-point-icon">
+                    📞
+                </div>
+
+                <div>
+                    <h3>
+                        Contact Details
+                    </h3>
+
+                    <p>
+                        Provide a contact number so the donor
+                        can coordinate with you.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="donation-point">
+
+                <div class="donation-point-icon">
+                    📍
+                </div>
+
+                <div>
+                    <h3>
+                        Delivery Location
+                    </h3>
+
+                    <p>
+                        Share your location using GPS or enter
+                        it manually.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="donation-point">
+
+                <div class="donation-point-icon">
+                    🤝
+                </div>
+
+                <div>
+                    <h3>
+                        Connect With Donors
+                    </h3>
+
+                    <p>
+                        Available donations can be matched
+                        with your food requirement.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="form-card">
+
+        <div class="form-card-header">
+
+            <div class="form-card-icon">
+                🍛
+            </div>
+
+            <h2>
+                Food Request Form
+            </h2>
+
+            <p>
+                Tell us what kind of food support is needed.
+            </p>
+
+        </div>
+
+
+        <form
+            method="POST"
+            action="{{ url_for('request_food') }}"
+        >
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="contact_number">
+                        Contact Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="contact_number"
+                        name="contact_number"
+                        placeholder="Enter contact number"
+                        maxlength="10"
+                        pattern="[0-9]{10}"
+                        inputmode="numeric"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="people_count">
+                        Number of People to Feed
+                    </label>
+
+                    <input
+                        type="number"
+                        id="people_count"
+                        name="people_count"
+                        min="1"
+                        placeholder="Example: 10"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="delivery_location">
+                    Delivery Location
+                </label>
+
+                <div class="location-input">
+
+                    <input
+                        type="text"
+                        id="delivery_location"
+                        name="delivery_location"
+                        placeholder="Enter delivery location"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="location-btn"
+                        onclick="getRequestLocation()"
+                    >
+                        📍 Use GPS
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <input
+                type="hidden"
+                id="latitude"
+                name="latitude"
+            >
+
+            <input
+                type="hidden"
+                id="longitude"
+                name="longitude"
+            >
+
+
+            <div class="form-group">
+
+                <label for="urgency">
+                    Urgency Type
+                </label>
+
+                <select
+                    id="urgency"
+                    name="urgency"
+                    required
+                >
+
+                    <option value="">
+                        Select urgency
+                    </option>
+
+                    <option value="Emergency">
+                        Emergency
+                    </option>
+
+                    <option value="High">
+                        High
+                    </option>
+
+                    <option value="Medium">
+                        Medium
+                    </option>
+
+                    <option value="Low">
+                        Low
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="food_requirement">
+                    Food Requirement
+                </label>
+
+                <input
+                    type="text"
+                    id="food_requirement"
+                    name="food_requirement"
+                    placeholder="Example: Rice, vegetables and curry"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="description">
+                    Description
+                </label>
+
+                <textarea
+                    id="description"
+                    name="description"
+                    rows="5"
+                    placeholder="Describe any specific food requirements or additional information..."
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-note">
+
+                <span>📌</span>
+
+                <p>
+                    Please provide accurate information about
+                    the number of people, location and food
+                    requirement so donors can respond appropriately.
+                </p>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="auth-submit"
+            >
+                Submit Food Request
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+```
+
+</section>
+
+<section class="my-donations-section">
+
+```
+<div class="section-heading">
+
+    <span class="section-tag">
+        AVAILABLE DONATIONS
+    </span>
+
+    <h2>
+        Food available
+        <span>nearby.</span>
+    </h2>
+
+    <p>
+        Available food donations are shown below.
+        You can connect with a suitable donation.
+    </p>
+
+</div>
+
+
+{% if donations %}
+
+<div class="donation-list">
+
+    {% for donation in donations %}
+
+    <div class="donation-list-card">
+
+        <div class="donation-list-main">
+
+            <div class="donation-list-icon">
+                🍱
+            </div>
+
+            <div>
+
+                <h3>
+                    {{ donation.food_name }}
+                </h3>
+
+                <p>
+                    {{ donation.food_type }}
+                    •
+                    {{ donation.quantity }}
+                </p>
+
+                <p>
+                    📍 {{ donation.location }}
+                </p>
+
+                {% if donation.description %}
+
+                <p>
+                    {{ donation.description }}
+                </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+        <div class="donation-actions">
+
+            <span class="status available">
+                Available
+            </span>
+
+            <form
+                method="POST"
+                action="{{ url_for('claim_donation', donation_id=donation.id) }}"
+            >
+
+                <button
+                    type="submit"
+                    class="small-action-btn"
+                    onclick="return confirm('Mark this donation as claimed?')"
+                >
+                    Claim Donation
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="empty-state">
+
+    <div class="empty-state-icon">
+        🍽️
+    </div>
+
+    <h3>
+        No available donations
+    </h3>
+
+    <p>
+        There are currently no available food donations.
+        Please check again later.
+    </p>
+
+</div>
+
+{% endif %}
+```
+
+</section>
+
+<section class="my-donations-section">
+
+```
+<div class="section-heading">
+
+    <span class="section-tag">
+        MY REQUESTS
+    </span>
+
+    <h2>
+        Track your
+        <span>requests.</span>
+    </h2>
+
+    <p>
+        You can see the status of your food requests below.
+    </p>
+
+</div>
+
+
+{% if my_requests %}
+
+<div class="donation-list">
+
+    {% for food_request in my_requests %}
+
+    <div class="donation-list-card">
+
+        <div class="donation-list-main">
+
+            <div class="donation-list-icon">
+                🍛
+            </div>
+
+            <div>
+
+                <h3>
+                    {{ food_request.food_requirement }}
+                </h3>
+
+                <p>
+                    👥 {{ food_request.people_count }} people
+                </p>
+
+                <p>
+                    📍 {{ food_request.delivery_location }}
+                </p>
+
+                <p>
+                    Urgency:
+                    <strong>
+                        {{ food_request.urgency }}
+                    </strong>
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="donation-actions">
+
+            {% if food_request.status == "Pending" %}
+
+                <span class="status pending">
+                    Pending
+                </span>
+
+                <form
+                    method="POST"
+                    action="{{ url_for('fulfill_request', request_id=food_request.id) }}"
+                >
+
+                    <button
+                        type="submit"
+                        class="small-action-btn"
+                        onclick="return confirm('Mark this request as fulfilled?')"
+                    >
+                        Mark Fulfilled
+                    </button>
+
+                </form>
+
+
+            {% elif food_request.status == "Fulfilled" %}
+
+                <span class="status fulfilled">
+                    Fulfilled
+                </span>
+
+                <form
+                    method="POST"
+                    action="{{ url_for('pending_request', request_id=food_request.id) }}"
+                >
+
+                    <button
+                        type="submit"
+                        class="small-action-btn"
+                    >
+                        Mark Pending
+                    </button>
+
+                </form>
+
+
+            {% else %}
+
+                <span class="status">
+                    {{ food_request.status }}
+                </span>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% else %}
+
+<div class="empty-state">
+
+    <div class="empty-state-icon">
+        📋
+    </div>
+
+    <h3>
+        No food requests yet
+    </h3>
+
+    <p>
+        Your submitted food requests will appear here.
+    </p>
+
+</div>
+
+{% endif %}
+```
+
+</section>
+
+<section class="about-cta">
+
+```
+<div class="about-cta-content">
+
+    <span class="section-tag">
+        COMMUNITY SUPPORT
+    </span>
+
+    <h2>
+        Food connects
+        <span>people.</span>
+    </h2>
+
+    <p>
+        Every successful connection between a donor and a
+        person in need helps reduce food waste and support
+        the community.
+    </p>
+
+    <div class="cta-buttons">
+
+        <a
+            href="{{ url_for('donate') }}"
+            class="btn btn-primary"
+        >
+            Donate Food
+        </a>
+
+        <a
+            href="{{ url_for('volunteer') }}"
+            class="btn btn-secondary"
+        >
+            Volunteer
+        </a>
+
+    </div>
+
+</div>
+```
+
+</section>
+
+<script>
+function getRequestLocation() {
+
+    if (!navigator.geolocation) {
+        alert("GPS is not supported by your browser.");
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+        function(position) {
+
+            const latitude = position.coords.latitude;
+            const longitude = position.coords.longitude;
+
+            document.getElementById("latitude").value = latitude;
+            document.getElementById("longitude").value = longitude;
+
+            document.getElementById("delivery_location").value =
+                "GPS Location: " +
+                latitude.toFixed(6) +
+                ", " +
+                longitude.toFixed(6);
+
+        },
+        function() {
+
+            alert(
+                "Unable to get your location. Please enter the delivery location manually."
+            );
+
+        }
+    );
+}
+</script>
+
+{% endblock %}

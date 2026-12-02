@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Feedback | Leftovers to Lifelines</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f8f5;
+            color: #244b35;
+        }
+
+        .feedback-container {
+            max-width: 700px;
+            margin: 60px auto;
+            padding: 35px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+        }
+
+        .feedback-container h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .feedback-container .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        textarea,
+        input[type="file"] {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            min-height: 130px;
+            padding: 14px;
+            border: 1px solid #d5ddd7;
+            border-radius: 10px;
+            resize: vertical;
+            font-size: 15px;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #4d8b63;
+        }
+
+        .rating {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 5px;
+        }
+
+        .rating input {
+            display: none;
+        }
+
+        .rating label {
+            font-size: 32px;
+            color: #ccc;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .rating input:checked ~ label,
+        .rating label:hover,
+        .rating label:hover ~ label {
+            color: #f5b301;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: #3f7654;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #315e42;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #3f7654;
+            text-decoration: none;
+        }
+
+        .recent-feedback {
+            max-width: 900px;
+            margin: 30px auto 60px;
+            padding: 20px;
+        }
+
+        .recent-feedback h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .feedback-card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .feedback-card .stars {
+            color: #f5b301;
+            font-size: 20px;
+        }
+
+        .feedback-card img {
+            max-width: 180px;
+            max-height: 150px;
+            border-radius: 10px;
+            margin-top: 12px;
+        }
+
+        .feedback-date {
+            color: #777;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="feedback-container">
+
+        <h1>💚 Share Your Feedback</h1>
+
+        <p class="subtitle">
+            Your feedback helps us improve Leftovers to Lifelines.
+        </p>
+
+        <form method="POST"
+              action="{{ url_for('feedback') }}"
+              enctype="multipart/form-data">
+
+            <div class="form-group">
+
+                <label for="feedback">
+                    💬 Your Feedback
+                </label>
+
+                <textarea
+                    id="feedback"
+                    name="feedback"
+                    placeholder="Tell us about your experience..."
+                    required
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    ⭐ Rate Your Experience
+                </label>
+
+                <div class="rating">
+
+                    <input type="radio"
+                           id="star5"
+                           name="rating"
+                           value="5"
+                           required>
+
+                    <label for="star5">★</label>
+
+
+                    <input type="radio"
+                           id="star4"
+                           name="rating"
+                           value="4">
+
+                    <label for="star4">★</label>
+
+
+                    <input type="radio"
+                           id="star3"
+                           name="rating"
+                           value="3">
+
+                    <label for="star3">★</label>
+
+
+                    <input type="radio"
+                           id="star2"
+                           name="rating"
+                           value="2">
+
+                    <label for="star2">★</label>
+
+
+                    <input type="radio"
+                           id="star1"
+                           name="rating"
+                           value="1">
+
+                    <label for="star1">★</label>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="photo">
+                    📷 Upload a Photo (Optional)
+                </label>
+
+                <input
+                    type="file"
+                    id="photo"
+                    name="photo"
+                    accept=".jpg,.jpeg,.png,.webp"
+                >
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="submit-btn"
+            >
+                💚 Submit Feedback
+            </button>
+
+        </form>
+
+
+        <a
+            href="{{ url_for('index') }}"
+            class="back-link"
+        >
+            ← Back to Home
+        </a>
+
+    </div>
+
+
+    {% if recent_feedback %}
+
+    <div class="recent-feedback">
+
+        <h2>💬 Recent Feedback</h2>
+
+        {% for item in recent_feedback %}
+
+        <div class="feedback-card">
+
+            <div class="stars">
+
+                {% for i in range(item.rating) %}
+                    ★
+                {% endfor %}
+
+                {% for i in range(5 - item.rating) %}
+                    ☆
+                {% endfor %}
+
+            </div>
+
+            <p>
+                {{ item.feedback_text }}
+            </p>
+
+            {% if item.photo_filename %}
+
+            <img
+                src="{{ url_for('static', filename='uploads/' + item.photo_filename) }}"
+                alt="Feedback photo"
+            >
+
+            {% endif %}
+
+            <div class="feedback-date">
+
+                {{ item.created_at.strftime('%d %B %Y') }}
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+</body>
+</html>

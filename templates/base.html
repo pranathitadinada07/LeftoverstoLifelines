@@ -1,0 +1,475 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {% block title %}
+        Leftovers to Lifelines
+        {% endblock %}
+    </title>
+
+    <meta
+        name="description"
+        content="Leftovers to Lifelines - Reducing food waste and connecting surplus food with people who need it."
+    >
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ============================================================
+     NAVIGATION
+============================================================ -->
+
+<header class="navbar">
+
+    <div class="nav-container">
+
+
+        <a
+            href="{{ url_for('index') }}"
+            class="nav-logo"
+        >
+
+            <span class="nav-logo-icon">
+                🍃
+            </span>
+
+            <span>
+                Leftovers to Lifelines
+            </span>
+
+        </a>
+
+
+        <button
+            class="mobile-menu-btn"
+            id="mobileMenuBtn"
+            type="button"
+            aria-label="Open navigation menu"
+        >
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+
+
+        <nav
+            class="nav-menu"
+            id="navMenu"
+        >
+
+
+            <a
+                href="{{ url_for('index') }}"
+                class="nav-link"
+            >
+                Home
+            </a>
+
+
+            <a
+                href="{{ url_for('about') }}"
+                class="nav-link"
+            >
+                About
+            </a>
+
+
+            <a
+                href="{{ url_for('how_it_works') }}"
+                class="nav-link"
+            >
+                How It Works
+            </a>
+
+
+            <a
+                href="{{ url_for('awareness') }}"
+                class="nav-link"
+            >
+                Awareness
+            </a>
+
+
+            <a
+                href="{{ url_for('gallery') }}"
+                class="nav-link"
+            >
+                Gallery
+            </a>
+
+
+            <a
+                href="{{ url_for('faq') }}"
+                class="nav-link"
+            >
+                FAQ
+            </a>
+
+
+            <a
+                href="{{ url_for('contact') }}"
+                class="nav-link"
+            >
+                Contact
+            </a>
+
+
+            {% if current_user.is_authenticated %}
+
+
+                <a
+                    href="{{ url_for('feedback') }}"
+                    class="nav-link"
+                >
+                    Feedback
+                </a>
+
+
+                <a
+                    href="{{ url_for('dashboard') }}"
+                    class="nav-link nav-dashboard"
+                >
+                    Dashboard
+                </a>
+
+
+                <a
+                    href="{{ url_for('donate') }}"
+                    class="nav-link nav-action"
+                >
+                    Donate Food
+                </a>
+
+
+                <a
+                    href="{{ url_for('request_food') }}"
+                    class="nav-link"
+                >
+                    Request Food
+                </a>
+
+
+                <a
+                    href="{{ url_for('volunteer') }}"
+                    class="nav-link"
+                >
+                    Volunteer
+                </a>
+
+
+                <a
+                    href="{{ url_for('logout') }}"
+                    class="nav-link nav-logout"
+                >
+                    Logout
+                </a>
+
+
+            {% else %}
+
+
+                <a
+                    href="{{ url_for('login') }}"
+                    class="nav-link"
+                >
+                    Login
+                </a>
+
+
+                <a
+                    href="{{ url_for('register') }}"
+                    class="nav-register"
+                >
+                    Get Started
+                </a>
+
+
+            {% endif %}
+
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<!-- ============================================================
+     FLASH MESSAGES
+============================================================ -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+    {% if messages %}
+
+        <div class="flash-container">
+
+            {% for category, message in messages %}
+
+                <div
+                    class="flash-message
+                    {% if category == 'error' %}
+                        flash-error
+                    {% else %}
+                        flash-success
+                    {% endif %}"
+                >
+
+                    <span class="flash-icon">
+
+                        {% if category == "error" %}
+                            ⚠️
+                        {% else %}
+                            ✓
+                        {% endif %}
+
+                    </span>
+
+
+                    <span class="flash-text">
+                        {{ message }}
+                    </span>
+
+
+                    <button
+                        type="button"
+                        class="flash-close"
+                        onclick="this.parentElement.remove()"
+                        aria-label="Close message"
+                    >
+                        ×
+                    </button>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+{% endwith %}
+
+
+<!-- ============================================================
+     MAIN CONTENT
+============================================================ -->
+
+<main>
+
+    {% block content %}
+
+    {% endblock %}
+
+</main>
+
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+
+<footer class="site-footer">
+
+    <div class="footer-container">
+
+
+        <div class="footer-main">
+
+
+            <div class="footer-brand">
+
+                <a
+                    href="{{ url_for('index') }}"
+                    class="footer-logo"
+                >
+
+                    <span class="footer-logo-icon">
+                        🍃
+                    </span>
+
+                    <span>
+                        Leftovers to Lifelines
+                    </span>
+
+                </a>
+
+
+                <p>
+                    Turning surplus food into meaningful support
+                    for people and communities.
+                </p>
+
+
+                <p class="footer-sdg">
+                    Supporting
+                    <strong>SDG 12</strong>
+                    — Responsible Consumption and Production.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>
+                    Explore
+                </h3>
+
+                <a href="{{ url_for('about') }}">
+                    About Us
+                </a>
+
+                <a href="{{ url_for('how_it_works') }}">
+                    How It Works
+                </a>
+
+                <a href="{{ url_for('awareness') }}">
+                    Awareness
+                </a>
+
+                <a href="{{ url_for('gallery') }}">
+                    Gallery
+                </a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>
+                    Get Involved
+                </h3>
+
+                {% if current_user.is_authenticated %}
+
+                    <a href="{{ url_for('donate') }}">
+                        Donate Food
+                    </a>
+
+                    <a href="{{ url_for('request_food') }}">
+                        Request Food
+                    </a>
+
+                    <a href="{{ url_for('volunteer') }}">
+                        Volunteer
+                    </a>
+
+                    <a href="{{ url_for('dashboard') }}">
+                        Dashboard
+                    </a>
+
+                {% else %}
+
+                    <a href="{{ url_for('login') }}">
+                        Login
+                    </a>
+
+                    <a href="{{ url_for('register') }}">
+                        Register
+                    </a>
+
+                    <a href="{{ url_for('donate') }}">
+                        Donate Food
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h3>
+                    Support
+                </h3>
+
+                <a href="{{ url_for('faq') }}">
+                    FAQ
+                </a>
+
+                <a href="{{ url_for('contact') }}">
+                    Contact Us
+                </a>
+
+                {% if current_user.is_authenticated %}
+
+                    <a href="{{ url_for('feedback') }}">
+                        Feedback
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                ©
+                <span id="currentYear"></span>
+                Leftovers to Lifelines.
+                All rights reserved.
+            </p>
+
+
+            <p>
+                Made with 💚 to reduce food waste.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</footer>
+
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+
+<script
+    src="{{ url_for('static', filename='js/script.js') }}"
+></script>
+
+
+</body>
+
+</html>
+

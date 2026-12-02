@@ -1,0 +1,401 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Leftovers to Lifelines{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="page-hero-content">
+
+        <span class="section-tag">MY DASHBOARD</span>
+
+        <h1>
+            Welcome,
+            <span>{{ current_user.name }}.</span>
+        </h1>
+
+        <p>
+            Track your donations, food requests and volunteer
+            activity from one place.
+        </p>
+
+    </div>
+</section>
+
+
+<section class="dashboard-section">
+
+    <div class="dashboard-container">
+
+
+        <div class="dashboard-welcome">
+
+            <div>
+
+                <span class="section-tag">
+                    YOUR IMPACT
+                </span>
+
+                <h2>
+                    Thank you for being part of
+                    <span>Leftovers to Lifelines.</span>
+                </h2>
+
+                <p>
+                    Every donation, request and volunteer activity
+                    helps build a community where surplus food can
+                    reach people who need it.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-stats">
+
+
+            <div class="dashboard-stat-card">
+
+                <div class="dashboard-stat-icon">
+                    🍱
+                </div>
+
+                <div>
+
+                    <span>
+                        My Donations
+                    </span>
+
+                    <strong>
+                        {{ donation_count }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-stat-card">
+
+                <div class="dashboard-stat-icon">
+                    📋
+                </div>
+
+                <div>
+
+                    <span>
+                        Food Requests
+                    </span>
+
+                    <strong>
+                        {{ request_count }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-stat-card">
+
+                <div class="dashboard-stat-icon">
+                    ✅
+                </div>
+
+                <div>
+
+                    <span>
+                        Fulfilled Requests
+                    </span>
+
+                    <strong>
+                        {{ fulfilled_count }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-stat-card">
+
+                <div class="dashboard-stat-icon">
+                    🤝
+                </div>
+
+                <div>
+
+                    <span>
+                        Volunteer
+                    </span>
+
+                    <strong>
+                        {% if volunteer_data %}
+                            Yes
+                        {% else %}
+                            No
+                        {% endif %}
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="dashboard-actions">
+
+            <div class="dashboard-action-card">
+
+                <div class="dashboard-action-icon">
+                    🍲
+                </div>
+
+                <h3>
+                    Donate Food
+                </h3>
+
+                <p>
+                    Have safe surplus food? Share it with someone
+                    who needs it.
+                </p>
+
+                <a
+                    href="{{ url_for('donate') }}"
+                    class="btn btn-primary"
+                >
+                    Donate Food
+                </a>
+
+            </div>
+
+
+            <div class="dashboard-action-card">
+
+                <div class="dashboard-action-icon">
+                    🍛
+                </div>
+
+                <h3>
+                    Request Food
+                </h3>
+
+                <p>
+                    Submit a request if you or your organization
+                    needs food support.
+                </p>
+
+                <a
+                    href="{{ url_for('request_food') }}"
+                    class="btn btn-primary"
+                >
+                    Request Food
+                </a>
+
+            </div>
+
+
+            <div class="dashboard-action-card">
+
+                <div class="dashboard-action-icon">
+                    💚
+                </div>
+
+                <h3>
+                    Volunteer
+                </h3>
+
+                <p>
+                    Give your time and skills to support food
+                    sharing in your community.
+                </p>
+
+                <a
+                    href="{{ url_for('volunteer') }}"
+                    class="btn btn-primary"
+                >
+                    Volunteer
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-profile">
+
+            <div class="section-heading">
+
+                <span class="section-tag">
+                    MY PROFILE
+                </span>
+
+                <h2>
+                    Account
+                    <span>information.</span>
+                </h2>
+
+            </div>
+
+
+            <div class="profile-card">
+
+                <div class="profile-row">
+
+                    <span>
+                        Name
+                    </span>
+
+                    <strong>
+                        {{ current_user.name }}
+                    </strong>
+
+                </div>
+
+
+                <div class="profile-row">
+
+                    <span>
+                        Email
+                    </span>
+
+                    <strong>
+                        {{ current_user.email }}
+                    </strong>
+
+                </div>
+
+
+                <div class="profile-row">
+
+                    <span>
+                        Contact Number
+                    </span>
+
+                    <strong>
+                        {{ current_user.phone or "Not provided" }}
+                    </strong>
+
+                </div>
+
+
+                <div class="profile-row">
+
+                    <span>
+                        Account Type
+                    </span>
+
+                    <strong>
+                        {{ current_user.role|capitalize }}
+                    </strong>
+
+                </div>
+
+
+                <div class="profile-row">
+
+                    <span>
+                        Member Since
+                    </span>
+
+                    <strong>
+                        {{ current_user.created_at.strftime("%d %B %Y") }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="dashboard-help">
+
+            <div>
+
+                <span class="section-tag">
+                    NEED HELP?
+                </span>
+
+                <h2>
+                    Have a question?
+                </h2>
+
+                <p>
+                    Visit our FAQ page or contact us if you need
+                    assistance with the platform.
+                </p>
+
+            </div>
+
+
+            <div class="cta-buttons">
+
+                <a
+                    href="{{ url_for('faq') }}"
+                    class="btn btn-secondary"
+                >
+                    View FAQ
+                </a>
+
+                <a
+                    href="{{ url_for('contact') }}"
+                    class="btn btn-primary"
+                >
+                    Contact Us
+                </a>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+<section class="about-cta">
+
+    <div class="about-cta-content">
+
+        <span class="section-tag">
+            SDG 12 • RESPONSIBLE CONSUMPTION
+        </span>
+
+        <h2>
+            Together,
+            <span>we waste less.</span>
+        </h2>
+
+        <p>
+            Your participation helps reduce food waste while
+            supporting people and communities.
+        </p>
+
+        <div class="cta-buttons">
+
+            <a
+                href="{{ url_for('donate') }}"
+                class="btn btn-primary"
+            >
+                Donate Food
+            </a>
+
+            <a
+                href="{{ url_for('request_food') }}"
+                class="btn btn-secondary"
+            >
+                Request Food
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

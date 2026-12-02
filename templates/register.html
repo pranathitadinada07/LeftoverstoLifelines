@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+
+{% block title %}Register | Leftovers to Lifelines{% endblock %}
+
+{% block content %}
+
+<section class="auth-page">
+
+    <div class="auth-container">
+
+        <div class="auth-info">
+
+            <span class="section-tag">JOIN THE COMMUNITY</span>
+
+            <h1>
+                Be a part of
+                <span>something meaningful.</span>
+            </h1>
+
+            <p>
+                Create your account and help us turn surplus food
+                into meaningful support for people in need.
+            </p>
+
+            <div class="auth-benefits">
+
+                <div class="auth-benefit">
+                    <div class="benefit-icon">🍱</div>
+                    <div>
+                        <h3>Donate Food</h3>
+                        <p>
+                            Share safe surplus food with people who need it.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="auth-benefit">
+                    <div class="benefit-icon">🤝</div>
+                    <div>
+                        <h3>Request Food</h3>
+                        <p>
+                            Request food support for individuals or groups.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="auth-benefit">
+                    <div class="benefit-icon">💚</div>
+                    <div>
+                        <h3>Volunteer</h3>
+                        <p>
+                            Help connect donations with communities.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="auth-card">
+
+            <div class="auth-card-header">
+
+                <div class="auth-logo">
+                    ♻
+                </div>
+
+                <h2>Create Account</h2>
+
+                <p>
+                    Join Leftovers to Lifelines today
+                </p>
+
+            </div>
+
+
+            <form method="POST" action="{{ url_for('register') }}">
+
+                <div class="form-group">
+
+                    <label for="name">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="phone">
+                        Contact Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="Enter your contact number"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        minlength="6"
+                        required
+                    >
+
+                    <small>
+                        Password must contain at least 6 characters.
+                    </small>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="confirm_password">
+                        Confirm Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirm_password"
+                        name="confirm_password"
+                        placeholder="Re-enter your password"
+                        minlength="6"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-checkbox">
+
+                    <input
+                        type="checkbox"
+                        id="terms"
+                        required
+                    >
+
+                    <label for="terms">
+                        I agree to use this platform responsibly
+                        and provide genuine information.
+                    </label>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="auth-submit"
+                >
+                    Create Account
+                </button>
+
+            </form>
+
+
+            <div class="auth-footer">
+
+                <p>
+                    Already have an account?
+                    <a href="{{ url_for('login') }}">
+                        Login here
+                    </a>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,1327 @@
+{% extends "base.html" %}
+
+{% block title %}
+Leftovers to Lifelines | Turning Surplus into Hope
+{% endblock %}
+
+{% block content %}
+
+<!-- =====================================================
+     HOMEPAGE-SPECIFIC STYLES
+     ===================================================== -->
+
+<style>
+
+    /* =====================================================
+       HERO FOUR-LINE MESSAGE BOX
+       ===================================================== */
+
+    .hero-message-box {
+        width: 100%;
+        max-width: 560px;
+        min-height: 390px;
+
+        background: linear-gradient(
+            145deg,
+            #f2f8f3,
+            #f8fbf9
+        );
+
+        border: 1px solid #dce8df;
+        border-radius: 30px;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+
+        padding: 55px 60px;
+        box-sizing: border-box;
+
+        box-shadow: 0 15px 40px rgba(50, 90, 65, 0.08);
+    }
+
+
+    .hero-message-line {
+        display: flex;
+        align-items: center;
+
+        gap: 18px;
+
+        margin: 12px 0;
+
+        font-size: 1.35rem;
+        font-weight: 600;
+
+        color: #243b2d;
+
+        line-height: 1.5;
+    }
+
+
+    .hero-message-emoji {
+        width: 42px;
+        min-width: 42px;
+
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        font-size: 1.35rem;
+        line-height: 1;
+    }
+
+
+    /* =====================================================
+       LIVE COMMUNITY SECTION
+       ===================================================== */
+
+    .live-stats-section {
+        padding: 80px 0;
+        background: #ffffff;
+    }
+
+
+    .live-stats-heading {
+        text-align: center;
+        margin-bottom: 45px;
+    }
+
+
+    .live-stats-heading .section-label {
+        display: inline-block;
+        margin-bottom: 12px;
+    }
+
+
+    .live-stats-heading h2 {
+        margin-bottom: 12px;
+    }
+
+
+    .live-stats-heading p {
+        margin: 0 auto;
+        max-width: 720px;
+    }
+
+
+    /* Four cards side by side */
+
+    .live-stats-grid {
+        width: min(1180px, 92%);
+        margin: 0 auto;
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr));
+
+        gap: 22px;
+
+        align-items: stretch;
+    }
+
+
+    /* Individual card */
+
+    .live-stat-card {
+        background: #f7faf8;
+
+        border: 1px solid #dfe9e2;
+
+        border-radius: 22px;
+
+        padding: 30px 22px;
+
+        min-height: 225px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        text-align: center;
+
+        box-sizing: border-box;
+
+        transition:
+            transform 0.25s ease,
+            box-shadow 0.25s ease,
+            border-color 0.25s ease;
+    }
+
+
+    .live-stat-card:hover {
+        transform: translateY(-6px);
+
+        box-shadow:
+            0 14px 32px rgba(50, 90, 65, 0.12);
+
+        border-color: #c9ddcf;
+    }
+
+
+    /* Emoji */
+
+    .live-stat-icon {
+        width: 58px;
+        height: 58px;
+
+        border-radius: 50%;
+
+        background: #eaf3ec;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        font-size: 1.65rem;
+
+        margin-bottom: 16px;
+    }
+
+
+    /* Number */
+
+    .live-stat-number {
+        font-size: 2.4rem;
+
+        line-height: 1;
+
+        font-weight: 800;
+
+        color: #355c43;
+
+        margin-bottom: 10px;
+    }
+
+
+    /* Card title */
+
+    .live-stat-label {
+        font-size: 1.05rem;
+
+        font-weight: 700;
+
+        color: #294334;
+
+        margin-bottom: 8px;
+    }
+
+
+    /* Card description */
+
+    .live-stat-card p {
+        margin: 0;
+
+        font-size: 0.88rem;
+
+        line-height: 1.5;
+
+        color: #6a7970;
+
+        max-width: 190px;
+    }
+
+
+    /* =====================================================
+       RESPONSIVE
+       ===================================================== */
+
+    @media (max-width: 1000px) {
+
+        .live-stats-grid {
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+        }
+
+    }
+
+
+    @media (max-width: 700px) {
+
+        .hero-message-box {
+            min-height: 300px;
+            padding: 35px 30px;
+        }
+
+
+        .hero-message-line {
+            font-size: 1.1rem;
+            gap: 12px;
+        }
+
+
+        .hero-message-emoji {
+            width: 32px;
+            min-width: 32px;
+
+            font-size: 1.1rem;
+        }
+
+
+        .live-stats-grid {
+            grid-template-columns: 1fr;
+            width: 90%;
+        }
+
+    }
+
+</style>
+
+
+<!-- =====================================================
+     HERO SECTION
+     ===================================================== -->
+
+<section class="hero-section">
+
+    <div class="hero-container">
+
+        <div class="hero-content">
+
+            <div class="hero-badge">
+                🌱 Supporting SDG 12
+            </div>
+
+
+            <h1>
+                From
+                <span class="hero-highlight">
+                    Leftovers
+                </span>
+                to
+                <span class="hero-highlight">
+                    Lifelines
+                </span>
+            </h1>
+
+
+            <p class="hero-description">
+                Every meal deserves a purpose.
+                We connect surplus food from restaurants,
+                hotels, hostels and homes with people who need it.
+            </p>
+
+
+            <div class="hero-buttons">
+
+                <a href="{{ url_for('donate') }}"
+                   class="primary-btn">
+
+                    🍱 Donate Food
+
+                </a>
+
+
+                <a href="{{ url_for('request_food') }}"
+                   class="secondary-btn">
+
+                    🤝 Request Food
+
+                </a>
+
+            </div>
+
+
+            <p class="hero-small-text">
+                Together, we can reduce food waste and create
+                a more responsible and caring community.
+            </p>
+
+        </div>
+
+
+        <!-- =================================================
+             HERO MESSAGE BOX
+             ================================================= -->
+
+        <div class="hero-visual">
+
+            <div class="hero-message-box">
+
+                <div class="hero-message-line">
+
+                    <span class="hero-message-emoji">
+                        ♻️
+                    </span>
+
+                    <span>
+                        Less Waste
+                    </span>
+
+                </div>
+
+
+                <div class="hero-message-line">
+
+                    <span class="hero-message-emoji">
+                        💗
+                    </span>
+
+                    <span>
+                        More Hope
+                    </span>
+
+                </div>
+
+
+                <div class="hero-message-line">
+
+                    <span class="hero-message-emoji">
+                        🍽️
+                    </span>
+
+                    <span>
+                        More Meals Shared
+                    </span>
+
+                </div>
+
+
+                <div class="hero-message-line">
+
+                    <span class="hero-message-emoji">
+                        🌱
+                    </span>
+
+                    <span>
+                        More Sustainability
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     LIVE COMMUNITY INFORMATION
+     ===================================================== -->
+
+<section class="live-stats-section">
+
+    <div class="section-container">
+
+
+        <div class="live-stats-heading">
+
+            <span class="section-label">
+                LIVE COMMUNITY IMPACT
+            </span>
+
+
+            <h2>
+                Our community at a glance
+            </h2>
+
+
+            <p>
+                These numbers are updated automatically as people
+                donate food, request support and volunteer.
+            </p>
+
+        </div>
+
+
+
+        <!-- =================================================
+             LIVE STAT CARDS
+             ================================================= -->
+
+        <div class="live-stats-grid">
+
+
+            <!-- FOOD DONATIONS -->
+
+            <div class="live-stat-card">
+
+                <div class="live-stat-icon">
+                    🍱
+                </div>
+
+
+                <div class="live-stat-number">
+                    {{ live_stats.donations }}
+                </div>
+
+
+                <div class="live-stat-label">
+                    Food Donations
+                </div>
+
+
+                <p>
+                    Donations listed on our platform
+                </p>
+
+            </div>
+
+
+
+            <!-- DONORS -->
+
+            <div class="live-stat-card">
+
+                <div class="live-stat-icon">
+                    🤝
+                </div>
+
+
+                <div class="live-stat-number">
+                    {{ live_stats.donors }}
+                </div>
+
+
+                <div class="live-stat-label">
+                    Donors
+                </div>
+
+
+                <p>
+                    People who have shared food
+                </p>
+
+            </div>
+
+
+
+            <!-- FOOD REQUESTS -->
+
+            <div class="live-stat-card">
+
+                <div class="live-stat-icon">
+                    🙏
+                </div>
+
+
+                <div class="live-stat-number">
+                    {{ live_stats.requests }}
+                </div>
+
+
+                <div class="live-stat-label">
+                    Food Requests
+                </div>
+
+
+                <p>
+                    Requests submitted by the community
+                </p>
+
+            </div>
+
+
+
+            <!-- VOLUNTEERS -->
+
+            <div class="live-stat-card">
+
+                <div class="live-stat-icon">
+                    🌱
+                </div>
+
+
+                <div class="live-stat-number">
+                    {{ live_stats.volunteers }}
+                </div>
+
+
+                <div class="live-stat-label">
+                    Volunteers
+                </div>
+
+
+                <p>
+                    People supporting food distribution
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     INTRODUCTION / MISSION
+     ===================================================== -->
+
+<section class="mission-section">
+
+    <div class="section-container">
+
+        <div class="section-heading">
+
+            <span class="section-label">
+                OUR MISSION
+            </span>
+
+
+            <h2>
+                A simple idea with a meaningful impact
+            </h2>
+
+
+            <p>
+                Food waste and food insecurity exist side by side.
+                Leftovers to Lifelines aims to bridge that gap by
+                making it easier for communities to share safe,
+                surplus food with people who need it.
+            </p>
+
+        </div>
+
+
+        <div class="mission-grid">
+
+
+            <div class="mission-card">
+
+                <div class="mission-icon">
+                    🍽️
+                </div>
+
+
+                <h3>
+                    Rescue Food
+                </h3>
+
+
+                <p>
+                    Collect safe and usable surplus food before
+                    it becomes waste.
+                </p>
+
+            </div>
+
+
+
+            <div class="mission-card">
+
+                <div class="mission-icon">
+                    🔗
+                </div>
+
+
+                <h3>
+                    Connect Communities
+                </h3>
+
+
+                <p>
+                    Connect food donors, volunteers and people
+                    who need food through one platform.
+                </p>
+
+            </div>
+
+
+
+            <div class="mission-card">
+
+                <div class="mission-icon">
+                    ❤️
+                </div>
+
+
+                <h3>
+                    Share With Care
+                </h3>
+
+
+                <p>
+                    Help make surplus food available to people
+                    and communities facing food shortages.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOD WASTE PROBLEM
+     ===================================================== -->
+
+<section class="problem-section">
+
+    <div class="section-container">
+
+        <div class="problem-grid">
+
+
+            <div class="problem-content">
+
+                <span class="section-label">
+                    THE PROBLEM
+                </span>
+
+
+                <h2>
+                    Food should feed people,
+                    not fill landfills.
+                </h2>
+
+
+                <p>
+                    Large amounts of edible food can be wasted
+                    every day by households, restaurants, hotels,
+                    hostels and events.
+                </p>
+
+
+                <p>
+                    At the same time, many people struggle to
+                    access enough nutritious food.
+                </p>
+
+
+                <p>
+                    Leftovers to Lifelines focuses on creating
+                    a simple connection between these two sides.
+                </p>
+
+
+                <a href="{{ url_for('awareness') }}"
+                   class="text-btn">
+
+                    Learn About Food Waste
+                    <span>→</span>
+
+                </a>
+
+            </div>
+
+
+
+            <div class="problem-stat-card">
+
+                <div class="stat-icon">
+                    🌎
+                </div>
+
+
+                <h3>
+                    One Community
+                </h3>
+
+
+                <p>
+                    Many small actions can create meaningful
+                    environmental and social change.
+                </p>
+
+
+                <div class="stat-divider"></div>
+
+
+                <div class="stat-points">
+
+
+                    <div>
+
+                        <strong>
+                            Reduce
+                        </strong>
+
+                        <span>
+                            Food waste
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            Reuse
+                        </strong>
+
+                        <span>
+                            Surplus food
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            Share
+                        </strong>
+
+                        <span>
+                            With people in need
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     HOW IT WORKS
+     ===================================================== -->
+
+<section class="how-section">
+
+    <div class="section-container">
+
+
+        <div class="section-heading centered">
+
+            <span class="section-label">
+                HOW IT WORKS
+            </span>
+
+
+            <h2>
+                From surplus to someone’s plate
+            </h2>
+
+
+            <p>
+                Our platform makes the food-sharing process
+                simple and community-driven.
+            </p>
+
+        </div>
+
+
+        <div class="steps-grid">
+
+
+            <div class="step-card">
+
+                <div class="step-number">
+                    01
+                </div>
+
+
+                <div class="step-icon">
+                    📦
+                </div>
+
+
+                <h3>
+                    Donate
+                </h3>
+
+
+                <p>
+                    Individuals, restaurants, hotels, hostels
+                    and other organizations can list safe
+                    surplus food.
+                </p>
+
+            </div>
+
+
+
+            <div class="step-card">
+
+                <div class="step-number">
+                    02
+                </div>
+
+
+                <div class="step-icon">
+                    📍
+                </div>
+
+
+                <h3>
+                    Connect
+                </h3>
+
+
+                <p>
+                    People and organizations looking for food
+                    can view available donations and requests.
+                </p>
+
+            </div>
+
+
+
+            <div class="step-card">
+
+                <div class="step-number">
+                    03
+                </div>
+
+
+                <div class="step-icon">
+                    🚚
+                </div>
+
+
+                <h3>
+                    Deliver
+                </h3>
+
+
+                <p>
+                    Donors and volunteers can coordinate
+                    collection and delivery.
+                </p>
+
+            </div>
+
+
+
+            <div class="step-card">
+
+                <div class="step-number">
+                    04
+                </div>
+
+
+                <div class="step-icon">
+                    ❤️
+                </div>
+
+
+                <h3>
+                    Make an Impact
+                </h3>
+
+
+                <p>
+                    Surplus food reaches people instead of
+                    becoming unnecessary waste.
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="center-button">
+
+            <a href="{{ url_for('how_it_works') }}"
+               class="outline-btn">
+
+                See How It Works
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     SDG 12 SECTION
+     ===================================================== -->
+
+<section class="sdg-section">
+
+    <div class="section-container">
+
+        <div class="sdg-card">
+
+
+            <div class="sdg-content">
+
+                <span class="section-label">
+                    SUSTAINABLE DEVELOPMENT GOAL
+                </span>
+
+
+                <h2>
+                    Supporting SDG 12
+                </h2>
+
+
+                <h3>
+                    Responsible Consumption and Production
+                </h3>
+
+
+                <p>
+                    Leftovers to Lifelines supports Sustainable
+                    Development Goal 12 by encouraging responsible
+                    consumption, reducing food waste and promoting
+                    better use of available resources.
+                </p>
+
+
+                <a href="{{ url_for('about') }}"
+                   class="primary-btn">
+
+                    Explore SDG 12
+
+                </a>
+
+            </div>
+
+
+
+            <div class="sdg-number">
+
+                <span>
+                    SDG
+                </span>
+
+
+                <strong>
+                    12
+                </strong>
+
+
+                <small>
+                    RESPONSIBLE
+                    CONSUMPTION
+                    AND PRODUCTION
+                </small>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     GET INVOLVED
+     ===================================================== -->
+
+<section class="involve-section">
+
+    <div class="section-container">
+
+
+        <div class="section-heading centered">
+
+            <span class="section-label">
+                GET INVOLVED
+            </span>
+
+
+            <h2>
+                Everyone has a role to play
+            </h2>
+
+
+            <p>
+                Whether you have extra food, need food or simply
+                want to help, you can become part of the movement.
+            </p>
+
+        </div>
+
+
+        <div class="involve-grid">
+
+
+            <div class="involve-card donate-card">
+
+                <div class="involve-icon">
+                    🍱
+                </div>
+
+
+                <h3>
+                    I Have Food to Share
+                </h3>
+
+
+                <p>
+                    Have safe surplus food?
+                    Give it a purpose by donating it.
+                </p>
+
+
+                <a href="{{ url_for('donate') }}"
+                   class="card-btn">
+
+                    Donate Food →
+
+                </a>
+
+            </div>
+
+
+
+            <div class="involve-card request-card">
+
+                <div class="involve-icon">
+                    🤝
+                </div>
+
+
+                <h3>
+                    I Need Food
+                </h3>
+
+
+                <p>
+                    Submit a request and let the community
+                    know what food is needed.
+                </p>
+
+
+                <a href="{{ url_for('request_food') }}"
+                   class="card-btn">
+
+                    Request Food →
+
+                </a>
+
+            </div>
+
+
+
+            <div class="involve-card volunteer-card">
+
+                <div class="involve-icon">
+                    🙋
+                </div>
+
+
+                <h3>
+                    I Want to Help
+                </h3>
+
+
+                <p>
+                    Volunteer your time to support collection,
+                    coordination and distribution.
+                </p>
+
+
+                <a href="{{ url_for('volunteer') }}"
+                   class="card-btn">
+
+                    Volunteer →
+
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     IMPACT SECTION
+     ===================================================== -->
+
+<section class="impact-section">
+
+    <div class="section-container">
+
+
+        <div class="impact-header">
+
+            <div>
+
+                <span class="section-label">
+                    OUR VISION
+                </span>
+
+
+                <h2>
+                    Small contributions.
+                    Meaningful change.
+                </h2>
+
+            </div>
+
+
+            <p>
+                Every plate rescued is a step towards reducing
+                waste and building a more caring community.
+            </p>
+
+        </div>
+
+
+
+        <div class="impact-grid">
+
+
+            <div class="impact-item">
+
+                <div class="impact-icon">
+                    🍽️
+                </div>
+
+
+                <h3>
+                    Rescue Meals
+                </h3>
+
+
+                <p>
+                    Turn surplus food into useful meals.
+                </p>
+
+            </div>
+
+
+
+            <div class="impact-item">
+
+                <div class="impact-icon">
+                    ♻️
+                </div>
+
+
+                <h3>
+                    Reduce Waste
+                </h3>
+
+
+                <p>
+                    Keep usable food away from unnecessary waste.
+                </p>
+
+            </div>
+
+
+
+            <div class="impact-item">
+
+                <div class="impact-icon">
+                    🌱
+                </div>
+
+
+                <h3>
+                    Support Sustainability
+                </h3>
+
+
+                <p>
+                    Encourage responsible consumption and production.
+                </p>
+
+            </div>
+
+
+
+            <div class="impact-item">
+
+                <div class="impact-icon">
+                    ❤️
+                </div>
+
+
+                <h3>
+                    Strengthen Communities
+                </h3>
+
+
+                <p>
+                    Create connections through sharing and service.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FINAL CTA
+     ===================================================== -->
+
+<section class="final-cta-section">
+
+    <div class="section-container">
+
+        <div class="final-cta">
+
+
+            <div class="final-cta-icon">
+                ❤️
+            </div>
+
+
+            <h2>
+                Give leftovers a second chance.
+            </h2>
+
+
+            <p>
+                One donation can make a difference.
+                One volunteer can create a connection.
+                One community can reduce food waste together.
+            </p>
+
+
+            <div class="final-cta-buttons">
+
+
+                <a href="{{ url_for('donate') }}"
+                   class="primary-btn">
+
+                    Donate Food
+
+                </a>
+
+
+                <a href="{{ url_for('volunteer') }}"
+                   class="secondary-btn">
+
+                    Become a Volunteer
+
+                </a>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+{% endblock %}

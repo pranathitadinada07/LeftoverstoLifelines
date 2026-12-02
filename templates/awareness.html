@@ -1,0 +1,345 @@
+{% extends "base.html" %}
+
+{% block title %}Awareness | Leftovers to Lifelines{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="page-hero-content">
+        <span class="section-tag">FOOD WASTE AWARENESS</span>
+
+        <h1>
+            Every meal matters.
+            <span>Every resource counts.</span>
+        </h1>
+
+        <p>
+            Understanding food waste is the first step toward
+            making more responsible choices.
+        </p>
+    </div>
+</section>
+
+
+<section class="awareness-intro">
+
+    <div class="awareness-container">
+
+        <div class="awareness-text">
+
+            <span class="section-tag">
+                WHY IT MATTERS
+            </span>
+
+            <h2>
+                Food should feed people,
+                <span>not become waste.</span>
+            </h2>
+
+            <p>
+                Food waste occurs when food that could have been
+                consumed is discarded, lost, or left unused.
+                It can happen at homes, restaurants, hotels,
+                hostels, institutions, and throughout the food
+                supply chain.
+            </p>
+
+            <p>
+                Reducing avoidable food waste helps us use
+                resources more responsibly and encourages
+                communities to think carefully about how food
+                is produced, purchased, prepared, and shared.
+            </p>
+
+        </div>
+
+
+        <div class="awareness-highlight">
+
+            <div class="highlight-icon">
+                🌍
+            </div>
+
+            <h3>
+                Think before you waste.
+            </h3>
+
+            <p>
+                A small change in everyday food habits can
+                contribute to a more sustainable future.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="waste-types-section">
+
+    <div class="section-heading">
+
+        <span class="section-tag">
+            UNDERSTANDING FOOD WASTE
+        </span>
+
+        <h2>
+            Where does food waste
+            <span>come from?</span>
+        </h2>
+
+    </div>
+
+
+    <div class="waste-grid">
+
+        <div class="waste-card">
+
+            <div class="waste-icon">
+                🏠
+            </div>
+
+            <h3>
+                At Home
+            </h3>
+
+            <p>
+                Buying more food than needed, improper storage,
+                and preparing excessive portions can lead to
+                avoidable household food waste.
+            </p>
+
+        </div>
+
+
+        <div class="waste-card">
+
+            <div class="waste-icon">
+                🍽️
+            </div>
+
+            <h3>
+                Restaurants
+            </h3>
+
+            <p>
+                Unserved meals, oversized portions, and
+                preparation waste can contribute to food being
+                discarded.
+            </p>
+
+        </div>
+
+
+        <div class="waste-card">
+
+            <div class="waste-icon">
+                🏨
+            </div>
+
+            <h3>
+                Hotels & Events
+            </h3>
+
+            <p>
+                Large quantities of prepared food may remain
+                after events, gatherings, or meal services.
+            </p>
+
+        </div>
+
+
+        <div class="waste-card">
+
+            <div class="waste-icon">
+                🛒
+            </div>
+
+            <h3>
+                Supply Chain
+            </h3>
+
+            <p>
+                Food can also be lost during production,
+                storage, transportation, distribution,
+                and retail.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="action-section">
+
+    <div class="section-heading">
+
+        <span class="section-tag">
+            WHAT CAN WE DO?
+        </span>
+
+        <h2>
+            Simple ways to
+            <span>reduce waste.</span>
+        </h2>
+
+    </div>
+
+
+    <div class="action-grid">
+
+        <div class="action-card">
+
+            <span class="action-number">01</span>
+
+            <h3>
+                Plan Your Meals
+            </h3>
+
+            <p>
+                Plan meals before shopping and buy quantities
+                that can realistically be used.
+            </p>
+
+        </div>
+
+
+        <div class="action-card">
+
+            <span class="action-number">02</span>
+
+            <h3>
+                Store Food Properly
+            </h3>
+
+            <p>
+                Appropriate storage can help maintain food
+                quality and reduce unnecessary spoilage.
+            </p>
+
+        </div>
+
+
+        <div class="action-card">
+
+            <span class="action-number">03</span>
+
+            <h3>
+                Serve Sensibly
+            </h3>
+
+            <p>
+                Start with reasonable portions and take more
+                food if needed instead of over-serving.
+            </p>
+
+        </div>
+
+
+        <div class="action-card">
+
+            <span class="action-number">04</span>
+
+            <h3>
+                Share Surplus
+            </h3>
+
+            <p>
+                When safe surplus food is available, consider
+                sharing it rather than throwing it away.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="sdg-about-section">
+
+    <div class="sdg-about-container">
+
+        <div class="sdg-number">
+            <span>SDG</span>
+            <strong>12</strong>
+        </div>
+
+
+        <div class="sdg-about-content">
+
+            <span class="section-tag">
+                OUR SUSTAINABLE DEVELOPMENT GOAL
+            </span>
+
+            <h2>
+                Responsible
+                <span>Consumption & Production</span>
+            </h2>
+
+            <p>
+                Sustainable Development Goal 12 promotes
+                responsible consumption and production patterns.
+                Reducing food waste is one practical way
+                individuals and communities can contribute
+                toward this broader goal.
+            </p>
+
+            <a
+                href="{{ url_for('about') }}"
+                class="btn btn-primary"
+            >
+                Learn More About Us
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="about-cta">
+
+    <div class="about-cta-content">
+
+        <span class="section-tag">
+            TURN AWARENESS INTO ACTION
+        </span>
+
+        <h2>
+            Don't let good food
+            <span>go to waste.</span>
+        </h2>
+
+        <p>
+            If you have safe surplus food, share it with someone
+            who can use it.
+        </p>
+
+        <div class="cta-buttons">
+
+            <a
+                href="{{ url_for('donate') }}"
+                class="btn btn-primary"
+            >
+                Donate Food
+            </a>
+
+            <a
+                href="{{ url_for('register') }}"
+                class="btn btn-secondary"
+            >
+                Join the Community
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

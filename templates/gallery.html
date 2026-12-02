@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+
+{% block title %}Gallery | Leftovers to Lifelines{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="page-hero-content">
+        <span class="section-tag">OUR GALLERY</span>
+
+        <h1>
+            Stories of food,
+            <span>community & care.</span>
+        </h1>
+
+        <p>
+            A visual glimpse into the idea behind
+            Leftovers to Lifelines.
+        </p>
+    </div>
+</section>
+
+
+<section class="gallery-section">
+
+    <div class="section-heading">
+
+        <span class="section-tag">
+            OUR COMMUNITY
+        </span>
+
+        <h2>
+            Every contribution
+            <span>matters.</span>
+        </h2>
+
+        <p>
+            From sharing surplus meals to helping communities,
+            every action can contribute to reducing food waste.
+        </p>
+
+    </div>
+
+
+    <div class="gallery-grid">
+
+        <div class="gallery-card gallery-large">
+
+            <div class="gallery-placeholder">
+                <span>🍱</span>
+
+                <h3>
+                    Surplus Food
+                </h3>
+
+                <p>
+                    Good food deserves another opportunity
+                    to nourish someone.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="gallery-card">
+
+            <div class="gallery-placeholder">
+                <span>🤝</span>
+
+                <h3>
+                    Community Support
+                </h3>
+
+                <p>
+                    People coming together to help one another.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="gallery-card">
+
+            <div class="gallery-placeholder">
+                <span>🚚</span>
+
+                <h3>
+                    Food Distribution
+                </h3>
+
+                <p>
+                    Connecting available food with people
+                    who need it.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="gallery-card">
+
+            <div class="gallery-placeholder">
+                <span>🌱</span>
+
+                <h3>
+                    Sustainable Living
+                </h3>
+
+                <p>
+                    Making responsible choices for our
+                    communities and environment.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="gallery-card gallery-wide">
+
+            <div class="gallery-placeholder">
+                <span>❤️</span>
+
+                <h3>
+                    Share With Care
+                </h3>
+
+                <p>
+                    A small act of kindness can become
+                    a meaningful lifeline.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="gallery-message">
+
+    <div class="gallery-message-container">
+
+        <div class="gallery-message-icon">
+            📸
+        </div>
+
+        <div>
+
+            <span class="section-tag">
+                GROWING TOGETHER
+            </span>
+
+            <h2>
+                Our gallery will grow
+                <span>with our community.</span>
+            </h2>
+
+            <p>
+                As Leftovers to Lifelines grows, this space can
+                showcase real community activities, food
+                collection drives, volunteer activities, and
+                awareness events.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="about-cta">
+
+    <div class="about-cta-content">
+
+        <span class="section-tag">
+            BE PART OF THE STORY
+        </span>
+
+        <h2>
+            Your action could be
+            <span>our next story.</span>
+        </h2>
+
+        <p>
+            Donate food, request support, or volunteer your time
+            and become part of the movement.
+        </p>
+
+        <div class="cta-buttons">
+
+            <a
+                href="{{ url_for('donate') }}"
+                class="btn btn-primary"
+            >
+                Donate Food
+            </a>
+
+            <a
+                href="{{ url_for('volunteer') }}"
+                class="btn btn-secondary"
+            >
+                Volunteer
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

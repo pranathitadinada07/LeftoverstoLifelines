@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block title %}Login | Leftovers to Lifelines{% endblock %}
+
+{% block content %}
+
+<section class="auth-page">
+
+    <div class="auth-container">
+
+        <div class="auth-info">
+
+            <span class="section-tag">WELCOME BACK</span>
+
+            <h1>
+                Continue your
+                <span>impact.</span>
+            </h1>
+
+            <p>
+                Login to your Leftovers to Lifelines account
+                and continue helping reduce food waste in your community.
+            </p>
+
+            <div class="auth-benefits">
+
+                <div class="auth-benefit">
+                    <div class="benefit-icon">🍱</div>
+
+                    <div>
+                        <h3>Manage Donations</h3>
+                        <p>
+                            Add and track your surplus food donations.
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="auth-benefit">
+                    <div class="benefit-icon">📍</div>
+
+                    <div>
+                        <h3>Connect Locally</h3>
+                        <p>
+                            Find food support and available donations
+                            around your community.
+                        </p>
+                    </div>
+                </div>
+
+
+                <div class="auth-benefit">
+                    <div class="benefit-icon">💚</div>
+
+                    <div>
+                        <h3>Make an Impact</h3>
+                        <p>
+                            Every shared meal can help reduce food waste.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="auth-card">
+
+            <div class="auth-card-header">
+
+                <div class="auth-logo">
+                    ♻
+                </div>
+
+                <h2>Welcome Back</h2>
+
+                <p>
+                    Login to your account
+                </p>
+
+            </div>
+
+
+            <form method="POST" action="{{ url_for('login') }}">
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="auth-submit"
+                >
+                    Login
+                </button>
+
+            </form>
+
+
+            <div class="auth-footer">
+
+                <p>
+                    Don't have an account?
+                    <a href="{{ url_for('register') }}">
+                        Create an account
+                    </a>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

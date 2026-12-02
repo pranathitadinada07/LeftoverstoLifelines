@@ -1,0 +1,303 @@
+{% extends "base.html" %}
+
+{% block title %}How It Works | Leftovers to Lifelines{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="page-hero-content">
+        <span class="section-tag">HOW IT WORKS</span>
+
+        <h1>
+            From surplus food to
+            <span>shared meals.</span>
+        </h1>
+
+        <p>
+            Our platform makes it simple for donors, volunteers,
+            and people seeking food support to connect.
+        </p>
+    </div>
+</section>
+
+
+<section class="process-section">
+
+    <div class="section-heading">
+
+        <span class="section-tag">
+            THE PROCESS
+        </span>
+
+        <h2>
+            Four simple steps.
+        </h2>
+
+        <p>
+            Together, we can make sure good food does not go to waste.
+        </p>
+
+    </div>
+
+
+    <div class="process-grid">
+
+        <div class="process-card">
+
+            <div class="process-number">01</div>
+
+            <div class="process-icon">
+                🍱
+            </div>
+
+            <h3>
+                Donate Food
+            </h3>
+
+            <p>
+                Individuals, restaurants, hotels, hostels, and
+                other organizations can list safe surplus food
+                available for sharing.
+            </p>
+
+        </div>
+
+
+        <div class="process-card">
+
+            <div class="process-number">02</div>
+
+            <div class="process-icon">
+                📍
+            </div>
+
+            <h3>
+                Connect
+            </h3>
+
+            <p>
+                Available food donations can be discovered by
+                people or organizations looking for food support.
+            </p>
+
+        </div>
+
+
+        <div class="process-card">
+
+            <div class="process-number">03</div>
+
+            <div class="process-icon">
+                🚚
+            </div>
+
+            <h3>
+                Coordinate
+            </h3>
+
+            <p>
+                Donors, requesters, and volunteers can coordinate
+                pickup or delivery using the information shared
+                through the platform.
+            </p>
+
+        </div>
+
+
+        <div class="process-card">
+
+            <div class="process-number">04</div>
+
+            <div class="process-icon">
+                ❤️
+            </div>
+
+            <h3>
+                Share With Care
+            </h3>
+
+            <p>
+                Surplus food reaches people who need it,
+                helping reduce waste while supporting the community.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="role-section">
+
+    <div class="section-heading">
+
+        <span class="section-tag">
+            EVERYONE HAS A ROLE
+        </span>
+
+        <h2>
+            How you can <span>help.</span>
+        </h2>
+
+    </div>
+
+
+    <div class="role-grid">
+
+        <div class="role-card">
+
+            <div class="role-icon">
+                🍽️
+            </div>
+
+            <h3>
+                Food Donors
+            </h3>
+
+            <p>
+                Have extra safe food? Add your donation with
+                details about the food, quantity, contact number,
+                and pickup location.
+            </p>
+
+            <a
+                href="{{ url_for('donate') }}"
+                class="btn btn-primary"
+            >
+                Donate Food
+            </a>
+
+        </div>
+
+
+        <div class="role-card">
+
+            <div class="role-icon">
+                🙏
+            </div>
+
+            <h3>
+                Food Seekers
+            </h3>
+
+            <p>
+                Need food support? Submit a request with your
+                location, number of people, urgency, and food
+                requirements.
+            </p>
+
+            <a
+                href="{{ url_for('request_food') }}"
+                class="btn btn-primary"
+            >
+                Request Food
+            </a>
+
+        </div>
+
+
+        <div class="role-card">
+
+            <div class="role-icon">
+                🤝
+            </div>
+
+            <h3>
+                Volunteers
+            </h3>
+
+            <p>
+                Help connect food donors and people in need.
+                Volunteers can support coordination and
+                community outreach.
+            </p>
+
+            <a
+                href="{{ url_for('volunteer') }}"
+                class="btn btn-primary"
+            >
+                Become a Volunteer
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="safety-section">
+
+    <div class="safety-container">
+
+        <div class="safety-icon">
+            🛡️
+        </div>
+
+        <div class="safety-content">
+
+            <span class="section-tag">
+                FOOD SAFETY
+            </span>
+
+            <h2>
+                Share responsibly.
+            </h2>
+
+            <p>
+                Only safe and suitable food should be donated.
+                Donors should provide accurate information about
+                the food and its condition, while recipients and
+                volunteers should use their own judgment when
+                accepting or distributing food.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="about-cta">
+
+    <div class="about-cta-content">
+
+        <span class="section-tag">
+            READY TO HELP?
+        </span>
+
+        <h2>
+            Start making a
+            <span>difference today.</span>
+        </h2>
+
+        <p>
+            Join the community and help us turn surplus food
+            into lifelines.
+        </p>
+
+        <div class="cta-buttons">
+
+            <a
+                href="{{ url_for('register') }}"
+                class="btn btn-primary"
+            >
+                Join Us
+            </a>
+
+            <a
+                href="{{ url_for('donate') }}"
+                class="btn btn-secondary"
+            >
+                Donate Food
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

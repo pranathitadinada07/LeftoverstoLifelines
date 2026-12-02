@@ -1,0 +1,262 @@
+{% extends "base.html" %}
+
+{% block title %}About Us | Leftovers to Lifelines{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="page-hero-content">
+        <span class="section-tag">ABOUT US</span>
+
+        <h1>
+            Turning surplus food into
+            <span>shared hope.</span>
+        </h1>
+
+        <p>
+            Leftovers to Lifelines is a community-focused initiative
+            created to reduce food waste and help surplus food reach
+            people who need it.
+        </p>
+    </div>
+</section>
+
+
+<section class="about-section">
+
+    <div class="about-container">
+
+        <div class="about-text">
+
+            <span class="section-tag">OUR MISSION</span>
+
+            <h2>
+                A simple idea with
+                <span>a meaningful purpose.</span>
+            </h2>
+
+            <p>
+                Every day, perfectly usable food is left unused while
+                many people struggle to access sufficient meals.
+                Leftovers to Lifelines aims to bridge this gap by
+                connecting people and organizations that have surplus
+                food with communities that need support.
+            </p>
+
+            <p>
+                Our platform provides a simple way to donate food,
+                request food assistance, and volunteer to help make
+                the connection possible.
+            </p>
+
+        </div>
+
+
+        <div class="about-highlight">
+
+            <div class="highlight-icon">
+                🌱
+            </div>
+
+            <h3>
+                Reduce Waste.
+                <br>
+                Share Food.
+                <br>
+                Support Communities.
+            </h3>
+
+            <p>
+                Small actions can create meaningful change when
+                communities work together.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="values-section">
+
+    <div class="section-heading">
+
+        <span class="section-tag">
+            WHAT WE STAND FOR
+        </span>
+
+        <h2>
+            Our <span>values</span>
+        </h2>
+
+        <p>
+            The principles behind Leftovers to Lifelines.
+        </p>
+
+    </div>
+
+
+    <div class="values-grid">
+
+        <div class="value-card">
+
+            <div class="value-icon">
+                ♻️
+            </div>
+
+            <h3>
+                Sustainability
+            </h3>
+
+            <p>
+                We encourage responsible consumption and help
+                prevent edible food from becoming waste.
+            </p>
+
+        </div>
+
+
+        <div class="value-card">
+
+            <div class="value-icon">
+                🤝
+            </div>
+
+            <h3>
+                Community
+            </h3>
+
+            <p>
+                We believe communities can work together to
+                support people and create positive change.
+            </p>
+
+        </div>
+
+
+        <div class="value-card">
+
+            <div class="value-icon">
+                ❤️
+            </div>
+
+            <h3>
+                Compassion
+            </h3>
+
+            <p>
+                We promote kindness by helping surplus food
+                reach people who may need it.
+            </p>
+
+        </div>
+
+
+        <div class="value-card">
+
+            <div class="value-icon">
+                🌍
+            </div>
+
+            <h3>
+                Responsibility
+            </h3>
+
+            <p>
+                We encourage individuals and organizations to
+                take responsibility for the food they can share.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="sdg-about-section">
+
+    <div class="sdg-about-container">
+
+        <div class="sdg-number">
+            <span>SDG</span>
+            <strong>12</strong>
+        </div>
+
+
+        <div class="sdg-about-content">
+
+            <span class="section-tag">
+                SUSTAINABLE DEVELOPMENT GOAL
+            </span>
+
+            <h2>
+                Responsible
+                <span>Consumption & Production</span>
+            </h2>
+
+            <p>
+                Leftovers to Lifelines supports United Nations
+                Sustainable Development Goal 12 by promoting
+                responsible consumption, reducing food waste,
+                and encouraging communities to make better use
+                of available resources.
+            </p>
+
+            <a
+                href="{{ url_for('awareness') }}"
+                class="btn btn-primary"
+            >
+                Learn About Food Waste
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="about-cta">
+
+    <div class="about-cta-content">
+
+        <span class="section-tag">
+            BE PART OF THE CHANGE
+        </span>
+
+        <h2>
+            One meal can make
+            <span>a difference.</span>
+        </h2>
+
+        <p>
+            Whether you donate food, request support, or volunteer
+            your time, you can help create a more responsible
+            and caring community.
+        </p>
+
+        <div class="cta-buttons">
+
+            <a
+                href="{{ url_for('register') }}"
+                class="btn btn-primary"
+            >
+                Join Us
+            </a>
+
+            <a
+                href="{{ url_for('how_it_works') }}"
+                class="btn btn-secondary"
+            >
+                How It Works
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

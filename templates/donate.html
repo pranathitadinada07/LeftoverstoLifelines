@@ -1,0 +1,536 @@
+{% extends "base.html" %}
+
+{% block title %}Donate Food | Leftovers to Lifelines{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="page-hero-content">
+
+        <span class="section-tag">DONATE FOOD</span>
+
+        <h1>
+            Your extra food can become
+            <span>someone's meal.</span>
+        </h1>
+
+        <p>
+            Share safe surplus food with people and communities
+            who need it instead of letting it go to waste.
+        </p>
+
+    </div>
+</section>
+
+
+<section class="donation-section">
+
+    <div class="donation-container">
+
+
+        <div class="donation-info">
+
+            <span class="section-tag">
+                MAKE A DIFFERENCE
+            </span>
+
+            <h2>
+                Turn surplus into
+                <span>support.</span>
+            </h2>
+
+            <p>
+                Whether you are an individual, restaurant, hotel,
+                hostel, event organizer, or organization, you can
+                use this platform to share safe surplus food.
+            </p>
+
+
+            <div class="donation-points">
+
+                <div class="donation-point">
+
+                    <div class="donation-point-icon">
+                        🍱
+                    </div>
+
+                    <div>
+                        <h3>
+                            Share Safe Food
+                        </h3>
+
+                        <p>
+                            Provide accurate information about
+                            the food you are donating.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="donation-point">
+
+                    <div class="donation-point-icon">
+                        📍
+                    </div>
+
+                    <div>
+                        <h3>
+                            Add Pickup Location
+                        </h3>
+
+                        <p>
+                            Enter the location where the food
+                            can be collected.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="donation-point">
+
+                    <div class="donation-point-icon">
+                        🤝
+                    </div>
+
+                    <div>
+                        <h3>
+                            Help Someone
+                        </h3>
+
+                        <p>
+                            Your surplus food can support people
+                            in your community.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="form-card">
+
+            <div class="form-card-header">
+
+                <div class="form-card-icon">
+                    🍲
+                </div>
+
+                <h2>
+                    Food Donation Form
+                </h2>
+
+                <p>
+                    Tell us about the food you would like to share.
+                </p>
+
+            </div>
+
+
+            <form
+                method="POST"
+                action="{{ url_for('donate') }}"
+            >
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="food_name">
+                            Food Name
+                        </label>
+
+                        <input
+                            type="text"
+                            id="food_name"
+                            name="food_name"
+                            placeholder="Example: Vegetable Biryani"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="food_type">
+                            Food Type
+                        </label>
+
+                        <select
+                            id="food_type"
+                            name="food_type"
+                            required
+                        >
+
+                            <option value="">
+                                Select food type
+                            </option>
+
+                            <option value="Cooked Meal">
+                                Cooked Meal
+                            </option>
+
+                            <option value="Rice">
+                                Rice
+                            </option>
+
+                            <option value="Vegetables">
+                                Vegetables
+                            </option>
+
+                            <option value="Fruits">
+                                Fruits
+                            </option>
+
+                            <option value="Bakery">
+                                Bakery
+                            </option>
+
+                            <option value="Packaged Food">
+                                Packaged Food
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="quantity">
+                            Quantity
+                        </label>
+
+                        <input
+                            type="text"
+                            id="quantity"
+                            name="quantity"
+                            placeholder="Example: 20 meals"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="contact_number">
+                            Contact Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="contact_number"
+                            name="contact_number"
+                            placeholder="Enter contact number"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="location">
+                        Pickup Location
+                    </label>
+
+                    <div class="location-input">
+
+                        <input
+                            type="text"
+                            id="location"
+                            name="location"
+                            placeholder="Enter pickup location"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="location-btn"
+                            onclick="getDonationLocation()"
+                        >
+                            📍 Use GPS
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <input
+                    type="hidden"
+                    id="latitude"
+                    name="latitude"
+                >
+
+                <input
+                    type="hidden"
+                    id="longitude"
+                    name="longitude"
+                >
+
+
+                <div class="form-group">
+
+                    <label for="expiry_time">
+                        Best Before / Available Until
+                    </label>
+
+                    <input
+                        type="text"
+                        id="expiry_time"
+                        name="expiry_time"
+                        placeholder="Example: Today before 8 PM"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="description">
+                        Additional Details
+                    </label>
+
+                    <textarea
+                        id="description"
+                        name="description"
+                        rows="5"
+                        placeholder="Mention ingredients, preparation time, packaging, or any other useful information..."
+                    ></textarea>
+
+                </div>
+
+
+                <div class="form-note">
+
+                    <span>🛡️</span>
+
+                    <p>
+                        Please donate only food that is safe and
+                        suitable for consumption. Provide accurate
+                        information so recipients can make informed
+                        decisions.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="auth-submit"
+                >
+                    Submit Food Donation
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="my-donations-section">
+
+    <div class="section-heading">
+
+        <span class="section-tag">
+            MY DONATIONS
+        </span>
+
+        <h2>
+            Your shared
+            <span>food.</span>
+        </h2>
+
+        <p>
+            Track the food donations you have submitted.
+        </p>
+
+    </div>
+
+
+    {% if my_donations %}
+
+    <div class="donation-list">
+
+        {% for donation in my_donations %}
+
+        <div class="donation-list-card">
+
+            <div class="donation-list-main">
+
+                <div class="donation-list-icon">
+                    🍱
+                </div>
+
+                <div>
+
+                    <h3>
+                        {{ donation.food_name }}
+                    </h3>
+
+                    <p>
+                        {{ donation.food_type }}
+                        •
+                        {{ donation.quantity }}
+                    </p>
+
+                    <p>
+                        📍 {{ donation.location }}
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="donation-status">
+
+                {% if donation.status == "Available" %}
+
+                    <span class="status available">
+                        Available
+                    </span>
+
+                {% elif donation.status == "Claimed" %}
+
+                    <span class="status claimed">
+                        Claimed
+                    </span>
+
+                {% else %}
+
+                    <span class="status">
+                        {{ donation.status }}
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <div class="empty-state-icon">
+            🍽️
+        </div>
+
+        <h3>
+            No donations yet
+        </h3>
+
+        <p>
+            Your submitted food donations will appear here.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+
+<section class="about-cta">
+
+    <div class="about-cta-content">
+
+        <span class="section-tag">
+            EVERY MEAL MATTERS
+        </span>
+
+        <h2>
+            Have food to share?
+            <span>Don't waste it.</span>
+        </h2>
+
+        <p>
+            Give your surplus food another purpose and help
+            make a difference in your community.
+        </p>
+
+        <div class="cta-buttons">
+
+            <a
+                href="{{ url_for('request_food') }}"
+                class="btn btn-primary"
+            >
+                Need Food?
+            </a>
+
+            <a
+                href="{{ url_for('volunteer') }}"
+                class="btn btn-secondary"
+            >
+                Volunteer
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+function getDonationLocation() {
+
+    if (!navigator.geolocation) {
+        alert("GPS is not supported by your browser.");
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+        function(position) {
+
+            const latitude = position.coords.latitude;
+            const longitude = position.coords.longitude;
+
+            document.getElementById("latitude").value = latitude;
+            document.getElementById("longitude").value = longitude;
+
+            document.getElementById("location").value =
+                "GPS Location: " +
+                latitude.toFixed(6) +
+                ", " +
+                longitude.toFixed(6);
+
+        },
+        function() {
+
+            alert(
+                "Unable to get your location. Please enter the pickup location manually."
+            );
+
+        }
+    );
+}
+</script>
+
+{% endblock %}
